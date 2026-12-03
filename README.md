@@ -10,8 +10,9 @@ Static site for daedalusautomations.com, served by GitHub Pages from the `main` 
 - `automations/<name>/index.html`: one page per use case, in English.
 - `nl/automations/<name>/index.html`: the Dutch version of each use-case page. Each English and Dutch page links to the other with the EN/NL switch in its header.
 - `media/`: the demo videos and their preview images.
-- `examples/index.html` and `nl/voorbeelden/index.html`: the gallery of example sites, in English and Dutch.
-- `examples/<name>/index.html`: five example sites for fictional businesses (restaurant, accountants, webshop, eco-lodge, crm). Each is one self-contained file with its own styles and script, marked `noindex` so search engines skip it. The homepages link to them from the `#examples` block inside `#build`.
+- `about/index.html` and `nl/over-ons/index.html`: the About page, in English and Dutch.
+- `examples/index.html` and `nl/voorbeelden/index.html`: the gallery of examples, in English and Dutch.
+- `examples/<name>/index.html`: five examples for fictional businesses: four websites (restaurant, accountants, webshop, eco-lodge) and a CRM application (crm). Each is one self-contained file with its own styles and script, marked `noindex` so search engines skip it. The homepages link to them from the `#examples` block inside `#build`.
 
 ## Updating the site in VS Code
 
@@ -24,12 +25,12 @@ Static site for daedalusautomations.com, served by GitHub Pages from the `main` 
 ## Common edits
 
 - **Homepage text:** change the English sentence in `index.html` and the Dutch one in `nl/index.html`. The FAQ questions also appear in the `FAQPage` block in the `<head>` of each homepage (it tells search engines and AI tools these are questions and answers); when you change an FAQ, change it there too.
-- **Footers of the use-case and About pages:** these still show each sentence twice, once in `<span class="en">` and once in `<span class="nl">`. Change both.
+- **Header menu and footer:** every page has the same menu and footer. When you change one, change it on every page: English pages link to `/`, Dutch pages to `/nl/`.
 - **Prices:** the site shows no amounts. Packages say each project gets one fixed price in writing; that wording is in the `#packages` and `#faq` sections of both homepages and in the side card of each use-case page.
 - **Websites & CRM:** the `#build` section of both homepages describes the website and CRM service.
 - **Contact details:** search for `class="mail"` and change the email address in both the link (`href="mailto:..."`) and the visible text.
 - **Videos:** replace the files in `media/` and keep the same file names, or update the `src` and `poster` paths in the `#demos` section.
-- **Colours and fonts:** the `:root` block at the top of the `<style>` section holds the colour and font tokens for light and dark themes.
+- **Colours and fonts:** the `:root` block at the top of `css/site.css` holds the colour and font tokens.
 
 ## Adding or changing a use-case page
 

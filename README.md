@@ -21,7 +21,7 @@ Static site for daedalusautomations.com, served by GitHub Pages from the `main` 
 ## Common edits
 
 - **Text:** every visible sentence appears twice, once in `<span class="en">` (English) and once in `<span class="nl">` (Dutch). Change both.
-- **Prices:** search for `class="price"` in `index.html`.
+- **Prices:** the site shows no amounts. Packages say each project gets one fixed price in writing; that wording is in the `#packages` and `#faq` sections of `index.html` and in the side card of each use-case page.
 - **Websites & CRM:** the `#build` section of `index.html` describes the website and CRM service.
 - **Contact details:** search for `class="mail"` and change the email address in both the link (`href="mailto:..."`) and the visible text.
 - **Videos:** replace the files in `media/` and keep the same file names, or update the `src` and `poster` paths in the `#demos` section.

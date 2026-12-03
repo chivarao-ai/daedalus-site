@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgenstond Coffee | Online shop (example site)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Example webshop built by Daedalus Automations. Morgenstond Coffee is a fictional business.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#2b1b14;--crema:#d9a066;--sky:#a9cfe0;--milk:#fbfaf6;--leaf:#3e6b4f;--muted:#6b5d54;--line:#e9e2d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--milk);color:var(--esp);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.02;letter-spacing:-.03em}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.ship{background:var(--esp);color:var(--crema);text-align:center;font-size:.9rem;padding:8px 12px}
+header .bar{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;max-width:1200px;margin:0 auto;gap:14px}
+.logo{font-weight:800;font-size:1.45rem;text-decoration:none;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 50% 120%,var(--crema) 45%,var(--sky) 46%);display:block}
+.cartbtn{display:flex;align-items:center;gap:10px;background:var(--esp);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:600}
+.cartbtn b{background:var(--crema);color:var(--esp);border-radius:999px;min-width:24px;padding:0 7px;font-size:.85rem}
+.cartbtn.bump b{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.35)}}
+.hero{padding:30px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(3.2rem,9vw,7.6rem);font-weight:800}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:26em;margin:20px 0 26px}
+.sun{aspect-ratio:1;max-width:480px;width:100%;justify-self:center;border-radius:50%;background:linear-gradient(var(--sky) 0 58%,var(--crema) 58% 100%);position:relative;overflow:hidden}
+.sun::before{content:"";position:absolute;left:50%;top:58%;width:44%;aspect-ratio:1;border-radius:50%;background:#f3c27f;transform:translate(-50%,-50%)}
+.sun::after{content:"";position:absolute;inset:58% 0 0;background:repeating-linear-gradient(90deg,#c48649 0 10px,transparent 10px 40px);opacity:.35}
+.btn{display:inline-block;background:var(--leaf);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.shop h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800}
+.shophead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1.5px solid var(--esp);background:transparent;border-radius:999px;padding:8px 16px;font-weight:600;color:var(--esp)}
+.filters button[aria-pressed="true"]{background:var(--esp);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.prod{display:grid;gap:10px;align-content:start}
+.bag{aspect-ratio:4/5;border-radius:18px;display:grid;place-items:center;position:relative}
+.bag svg{width:62%}
+.prod h3{font-size:1.3rem;font-weight:600}
+.notes{color:var(--muted);font-size:.93rem}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-weight:800;font-variant-numeric:tabular-nums}
+.add{border:0;background:var(--esp);color:#fff;border-radius:999px;padding:8px 16px;font-weight:600}
+.add:hover{background:var(--leaf)}
+.roast{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.85);border-radius:999px;font-size:.78rem;font-weight:600;padding:3px 10px}
+.why{padding:90px 0}
+.why .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:2px solid var(--esp);padding-top:30px}
+.why h3{font-size:1.5rem;margin-bottom:8px}
+.why p{color:var(--muted)}
+footer{background:var(--esp);color:#d8c7b8;padding:40px 0 90px;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.scrim{position:fixed;inset:0;background:rgba(43,27,20,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--milk);z-index:21;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .drawer{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dhead h2{font-size:1.6rem}
+.x{border:0;background:none;font-size:1.6rem;line-height:1;padding:4px 8px}
+.items{flex:1;overflow:auto;padding:8px 22px}
+.item{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.sw{width:54px;height:54px;border-radius:12px}
+.item b{display:block}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--esp);background:#fff}
+.empty{padding:40px 0;color:var(--muted)}
+.dfoot{padding:20px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.line{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.line.tot{font-weight:800;font-size:1.2rem}
+.meter{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--leaf);transition:width .3s}
+.hint{font-size:.9rem;color:var(--muted)}
+.checkout{border:0;background:var(--leaf);color:#fff;border-radius:999px;padding:14px;font-weight:600}
+.checkout:disabled{opacity:.4;cursor:not-allowed}
+.done{background:#e6f0e9;border-radius:12px;padding:12px;font-size:.93rem;display:none}
+.done.show{display:block}
+.demo{position:fixed;left:14px;bottom:14px;z-index:15;background:#fff;color:#0b1c26;border-radius:999px;padding:9px 16px;font:600 .85rem/1.3 system-ui,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);max-width:calc(100% - 28px)}
+.demo a{color:#0b7f8a}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.hero .wrap,.why .wrap{grid-template-columns:1fr}.sun{max-width:320px}}
+@media (max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:14px}.prod h3{font-size:1.1rem}.prow{flex-direction:column;align-items:stretch}}
+@media (prefers-reduced-motion:reduce){.drawer,.scrim,.meter i{transition:none}.cartbtn.bump b{animation:none}}
+</style>
+</head>
+<body>
+<p class="ship">Free delivery in Paramaribo on orders over SRD 600</p>
+<header><div class="bar">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>Morgenstond</a>
+  <button class="cartbtn" id="cartbtn" aria-haspopup="dialog">Cart <b id="count">0</b></button>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Roasted on Monday. At your door by Wednesday.</h1>
+    <p>Small-batch coffee from Suriname and the region, roasted in Paramaribo and delivered fresh.</p>
+    <a class="btn" href="#shop">Shop coffee</a>
+  </div>
+  <div class="sun" aria-hidden="true"></div>
+</div></section>
+
+<section class="shop" id="shop"><div class="wrap">
+  <div class="shophead">
+    <h2>The coffee</h2>
+    <div class="filters" id="filters">
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="Light">Light</button><button aria-pressed="false" data-f="Medium">Medium</button><button aria-pressed="false" data-f="Dark">Dark</button><button aria-pressed="false" data-f="Gear">Gear</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <div><h3>Roasted weekly</h3><p>We roast only what was ordered, every Monday, so nothing sits on a shelf.</p></div>
+  <div><h3>Whole bean or ground</h3><p>Tell us how you brew at checkout and we grind it to match.</p></div>
+  <div><h3>Pay how you like</h3><p>Bank transfer, card or cash on delivery in Paramaribo.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Morgenstond Coffee is a fictional shop. No orders are processed.</span><span>Example site by <a href="/">Daedalus Automations</a></span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="ct" aria-hidden="true">
+  <div class="dhead"><h2 id="ct">Your cart</h2><button class="x" id="close" aria-label="Close cart">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="dfoot">
+    <div class="meter" aria-hidden="true"><i id="meter" style="width:0"></i></div>
+    <p class="hint" id="hint"></p>
+    <div class="line"><span>Subtotal</span><span id="sub">SRD 0</span></div>
+    <div class="line"><span>Delivery</span><span id="del">SRD 0</span></div>
+    <div class="line tot"><span>Total</span><span id="tot">SRD 0</span></div>
+    <button class="checkout" id="checkout" disabled>Place order</button>
+    <p class="done" id="done" role="status"></p>
+  </div>
+</aside>
+<div class="demo">Example site by Daedalus Automations, fictional business. <a href="/examples/">All examples</a></div>
+<script>
+const P=[
+ {id:1,n:"Commewijne Sunrise",r:"Light",notes:"Citrus, honey, black tea",p:260,c:"#f3d9a4",l:"#e07a3f"},
+ {id:2,n:"Saramacca Valley",r:"Medium",notes:"Brown sugar, cocoa, orange",p:245,c:"#c9e0d0",l:"#3e6b4f"},
+ {id:3,n:"Waterkant Espresso",r:"Dark",notes:"Dark chocolate, molasses",p:250,c:"#2b1b14",l:"#d9a066"},
+ {id:4,n:"Brokopondo Blend",r:"Medium",notes:"Almond, caramel, soft finish",p:310,c:"#a9cfe0",l:"#21506b"},
+ {id:5,n:"Decaf Nights",r:"Medium",notes:"Milk chocolate, hazelnut",p:255,c:"#e4d3ea",l:"#6b3f7a"},
+ {id:6,n:"Kofi Mama Blend",r:"Dark",notes:"Roasted nuts, spice",p:230,c:"#e9b9a3",l:"#8c2f1c"},
+ {id:7,n:"Pour-over kit",r:"Gear",notes:"Dripper, 100 filters, scoop",p:420,c:"#e9e2d8",l:"#2b1b14"},
+ {id:8,n:"Morgenstond mug",r:"Gear",notes:"Stoneware, 300 ml",p:150,c:"#f6e3c6",l:"#2b1b14"}
+];
+const fmt=n=>"SRD "+n.toLocaleString("en-US");
+const bag=(c,l,gear)=>gear?`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M25 35h45v40a10 10 0 0 1-10 10H35a10 10 0 0 1-10-10z" fill="${l}"/><path d="M70 45h6a9 9 0 0 1 0 18h-6" fill="none" stroke="${l}" stroke-width="6"/></svg>`
+ :`<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M20 20h60l6 90H14z" fill="${l}"/><path d="M20 20l6-10h48l6 10" fill="${l}" opacity=".7"/><circle cx="50" cy="62" r="17" fill="${c}"/><path d="M50 48c-6 8-6 20 0 28" stroke="${l}" stroke-width="3" fill="none"/></svg>`;
+const grid=document.getElementById('grid');
+function render(f){grid.innerHTML=P.filter(p=>f==="all"||p.r===f).map(p=>`<article class="prod"><div class="bag" style="background:${p.c}">${p.r!=="Gear"?`<span class="roast">${p.r} roast</span>`:""}${bag(p.c,p.l,p.r==="Gear")}</div><h3>${p.n}</h3><p class="notes">${p.notes}${p.r!=="Gear"?" · 250 g":""}</p><div class="prow"><span class="price">${fmt(p.p)}</span><button class="add" data-id="${p.id}">Add to cart</button></div></article>`).join('');}
+render("all");
+document.getElementById('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.f)};
+let cart={};try{cart=JSON.parse(localStorage.getItem('mg-cart'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('mg-cart',JSON.stringify(cart))}catch(e){}};
+const FREE=600,FEE=50;
+function draw(){const ids=Object.keys(cart).filter(k=>cart[k]>0);let sub=0,cnt=0;
+ document.getElementById('items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id);sub+=p.p*cart[id];cnt+=cart[id];
+ return `<div class="item"><span class="sw" style="background:${p.c}"></span><div><b>${p.n}</b><div class="qty"><button data-d="-1" data-id="${id}" aria-label="One less ${p.n}">−</button><span>${cart[id]}</span><button data-d="1" data-id="${id}" aria-label="One more ${p.n}">+</button></div></div><span>${fmt(p.p*cart[id])}</span></div>`}).join(''):'<p class="empty">Your cart is empty. Add a coffee to get started.</p>';
+ const del=sub===0||sub>=FREE?0:FEE;
+ document.getElementById('count').textContent=cnt;
+ document.getElementById('sub').textContent=fmt(sub);
+ document.getElementById('del').textContent=del?fmt(del):"Free";
+ document.getElementById('tot').textContent=fmt(sub+del);
+ document.getElementById('meter').style.width=Math.min(100,sub/FREE*100)+"%";
+ document.getElementById('hint').textContent=sub>=FREE?"You get free delivery.":`Add ${fmt(FREE-sub)} more for free delivery.`;
+ document.getElementById('checkout').disabled=!cnt;save();}
+draw();
+const btn=document.getElementById('cartbtn');
+grid.onclick=e=>{const b=e.target.closest('.add');if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;draw();b.textContent="Added";setTimeout(()=>b.textContent="Add to cart",1200);btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump')};
+document.getElementById('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;cart[b.dataset.id]=Math.max(0,cart[b.dataset.id]+(+b.dataset.d));draw()};
+const dr=document.getElementById('drawer');
+const open=v=>{document.body.classList.toggle('open',v);dr.setAttribute('aria-hidden',!v);if(v)document.getElementById('close').focus();else btn.focus()};
+btn.onclick=()=>open(true);document.getElementById('close').onclick=()=>open(false);document.getElementById('scrim').onclick=()=>open(false);
+document.addEventListener('keydown',e=>{if(e.key==="Escape"&&document.body.classList.contains('open'))open(false)});
+document.getElementById('checkout').onclick=()=>{const d=document.getElementById('done');d.textContent="Order placed. This is a demo, so no order was sent and nothing was charged.";d.classList.add('show');cart={};draw();};
+</script>
+</body>
+</html>

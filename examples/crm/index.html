@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coastline CRM (example application)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Example CRM application built by Daedalus Automations. Coastline Building Supplies is a fictional business.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1d24;--muted:#686a78;--bg:#f4f4f7;--panel:#fff;--line:#e4e4eb;--acc:#5b3cc4;--acc2:#ece7fb;--good:#1c7c4f;--warn:#b26a00;--bad:#b3362b;--side:#1c1d24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Manrope",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2}
+p{margin:0}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside.side{background:var(--side);color:#c8c9d4;padding:20px 14px;display:flex;flex-direction:column;gap:6px}
+.org{color:#fff;font-weight:800;font-size:1.05rem;padding:4px 10px 18px;display:flex;gap:10px;align-items:center}
+.org i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:.85rem}
+.side button{display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:inherit;text-align:left;padding:10px 12px;border-radius:8px;font-weight:600}
+.side button:hover{background:#2a2b35;color:#fff}
+.side button[aria-current="page"]{background:#2f2a45;color:#fff}
+.side .n{background:#3a3b48;border-radius:999px;padding:0 8px;font-size:.78rem}
+.side .reset{margin-top:auto;font-size:.85rem;color:#8d8fa0}
+main{padding:24px 28px 90px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.top p{color:var(--muted)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700}
+.btn:hover{filter:brightness(1.1)}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi span{color:var(--muted);font-size:.85rem}
+.kpi b{display:block;font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.twocol{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.panel h2{font-size:1rem;font-weight:800;margin-bottom:14px}
+.bars{display:grid;gap:10px}
+.barrow{display:grid;grid-template-columns:100px 1fr 120px;gap:10px;align-items:center;font-size:.9rem}
+.barrow .track{height:12px;background:var(--bg);border-radius:999px;overflow:hidden}
+.barrow .track i{display:block;height:100%;background:var(--acc);border-radius:999px}
+.barrow span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+ul.feed{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ul.feed li{display:grid;grid-template-columns:8px 1fr;gap:10px;font-size:.9rem}
+ul.feed li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);margin-top:6px}
+ul.feed small{color:var(--muted);display:block}
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
+.col{background:#ebebf1;border-radius:12px;padding:12px;min-height:300px}
+.col.over{background:var(--acc2)}
+.colh{display:flex;justify-content:space-between;font-weight:800;font-size:.9rem;margin-bottom:10px}
+.colh span{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.deal{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;cursor:grab}
+.deal b{display:block}
+.deal small{color:var(--muted)}
+.deal .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.deal .amt{font-weight:800;font-variant-numeric:tabular-nums}
+.mv{display:flex;gap:4px}
+.mv button{border:1px solid var(--line);background:#fff;border-radius:6px;width:28px;height:26px;line-height:1}
+.mv button:disabled{opacity:.3;cursor:default}
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.tools input,.tools select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:220px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);font-size:.92rem}
+th{color:var(--muted);font-weight:700;font-size:.82rem;background:#fafafc}
+tr:last-child td{border-bottom:0}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.st.Customer{background:#e3f3ea;color:var(--good)}.st.Lead{background:var(--acc2);color:var(--acc)}.st.Inactive{background:#efefef;color:var(--muted)}
+.tasks{display:grid;gap:8px}
+.task{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.task input{width:18px;height:18px;accent-color:var(--acc)}
+.task.done b{text-decoration:line-through;color:var(--muted)}
+.due{font-size:.82rem;font-weight:700}
+.due.late{color:var(--bad)}.due.today{color:var(--warn)}.due.later{color:var(--muted)}
+.empty{color:var(--muted);padding:20px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:10px}
+dialog{border:0;border-radius:14px;padding:0;width:min(440px,92vw);box-shadow:0 30px 80px -20px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(28,29,36,.45)}
+dialog form{padding:22px;display:grid;gap:12px}
+dialog h2{font-size:1.2rem}
+dialog label{display:grid;gap:5px;font-weight:700;font-size:.88rem}
+dialog input,dialog select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}
+.dact{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.ferr{color:var(--bad);font-size:.88rem;min-height:1em}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;z-index:60}
+.toast.show{opacity:1;transform:none}
+.demo{position:fixed;left:14px;bottom:14px;z-index:50;background:#fff;color:#0b1c26;border-radius:999px;padding:9px 16px;font:600 .85rem/1.3 system-ui,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);max-width:calc(100% - 28px)}
+.demo a{color:#0b7f8a}
+[hidden]{display:none!important}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside.side{flex-direction:row;overflow-x:auto;padding:10px;gap:4px}.org{padding:4px 10px}.side .reset{margin:0}.kpis{grid-template-columns:1fr 1fr}.twocol{grid-template-columns:1fr}main{padding:18px 16px 90px}.hidem{display:none}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side" aria-label="Sections">
+  <div class="org"><i>CB</i><span class="hidem">Coastline CRM</span></div>
+  <button data-v="dash" aria-current="page">Dashboard</button>
+  <button data-v="pipe">Pipeline <span class="n" id="nPipe"></span></button>
+  <button data-v="contacts">Contacts <span class="n" id="nCon"></span></button>
+  <button data-v="tasks">Tasks <span class="n" id="nTask"></span></button>
+  <button class="reset" id="reset">Reset demo data</button>
+</aside>
+<main>
+  <div class="top"><div><h1 id="title">Dashboard</h1><p id="sub">Coastline Building Supplies, sales team</p></div><button class="btn" id="addBtn">Add lead</button></div>
+
+  <section data-view="dash">
+    <div class="kpis">
+      <div class="kpi"><span>Open pipeline</span><b id="kOpen"></b></div>
+      <div class="kpi"><span>Won this month</span><b id="kWon"></b></div>
+      <div class="kpi"><span>Open deals</span><b id="kDeals"></b></div>
+      <div class="kpi"><span>Tasks due today or late</span><b id="kTasks"></b></div>
+    </div>
+    <div class="twocol">
+      <div class="panel"><h2>Pipeline by stage</h2><div class="bars" id="bars"></div></div>
+      <div class="panel"><h2>Recent activity</h2><ul class="feed" id="feed"></ul></div>
+    </div>
+  </section>
+
+  <section data-view="pipe" hidden>
+    <p style="color:var(--muted);margin-bottom:14px">Drag a deal to another stage, or use the arrows.</p>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section data-view="contacts" hidden>
+    <div class="tools"><input type="search" id="q" placeholder="Search by name or company" aria-label="Search contacts"><select id="fs" aria-label="Filter by status"><option value="">All statuses</option><option>Customer</option><option>Lead</option><option>Inactive</option></select></div>
+    <div id="ctable"></div>
+  </section>
+
+  <section data-view="tasks" hidden>
+    <div class="tasks" id="tasks"></div>
+  </section>
+</main>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="leadForm" novalidate>
+    <h2>Add lead</h2>
+    <label>Contact name<input name="name" autocomplete="off"></label>
+    <label>Company<input name="company" autocomplete="off"></label>
+    <label>Deal value (SRD)<input name="value" type="number" min="0" step="100"></label>
+    <label>Follow up on<input name="due" type="date"></label>
+    <p class="ferr" id="ferr"></p>
+    <div class="dact"><button class="btn sec" value="cancel" formnovalidate>Cancel</button><button class="btn" value="save" id="save">Add lead</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<div class="demo">Example application by Daedalus Automations, fictional business. <a href="/examples/">All examples</a></div>
+
+<script>
+const STAGES=["New","Quoted","Negotiating","Won"];
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const seed=()=>({
+ deals:[
+  {id:1,co:"Tjin Construction",who:"Kevin Tjin",v:84000,s:"Quoted"},
+  {id:2,co:"Wanica Homes",who:"Sharda Bihari",v:126500,s:"Negotiating"},
+  {id:3,co:"Ruby Hardware",who:"Ruby Pinas",v:22800,s:"New"},
+  {id:4,co:"North Coast Resorts",who:"Mark de Vries",v:310000,s:"Quoted"},
+  {id:5,co:"Lelydorp Builders",who:"Anil Jagessar",v:48200,s:"Won"},
+  {id:6,co:"Ocean Breeze Apartments",who:"Lisa Amatredjo",v:67400,s:"New"},
+  {id:7,co:"Para Roofing",who:"Dennis Kromo",v:39900,s:"Negotiating"}],
+ contacts:[
+  ["Kevin Tjin","Tjin Construction","Customer","kevin@example.com"],["Sharda Bihari","Wanica Homes","Lead","sharda@example.com"],
+  ["Ruby Pinas","Ruby Hardware","Lead","ruby@example.com"],["Mark de Vries","North Coast Resorts","Lead","mark@example.com"],
+  ["Anil Jagessar","Lelydorp Builders","Customer","anil@example.com"],["Lisa Amatredjo","Ocean Breeze Apartments","Lead","lisa@example.com"],
+  ["Dennis Kromo","Para Roofing","Customer","dennis@example.com"],["Nadia Sno","Sno Interiors","Inactive","nadia@example.com"]],
+ tasks:[
+  {id:1,t:"Call Sharda about delivery dates",who:"Wanica Homes",d:day(-1),done:false},
+  {id:2,t:"Send revised quote for roofing sheets",who:"Para Roofing",d:day(0),done:false},
+  {id:3,t:"Site visit with Mark",who:"North Coast Resorts",d:day(2),done:false},
+  {id:4,t:"Introduce price list",who:"Ruby Hardware",d:day(4),done:false},
+  {id:5,t:"Invoice first delivery",who:"Lelydorp Builders",d:day(-3),done:true}],
+ feed:[["Lelydorp Builders marked as won","Yesterday"],["Quote sent to North Coast Resorts","2 days ago"],["New lead from website form: Ocean Breeze Apartments","3 days ago"]]
+});
+let D;try{D=JSON.parse(localStorage.getItem('crm-demo'))}catch(e){}
+if(!D)D=seed();
+const save=()=>{try{localStorage.setItem('crm-demo',JSON.stringify(D))}catch(e){}};
+const fmt=n=>"SRD "+n.toLocaleString("en-US");
+const $=id=>document.getElementById(id);
+const toast=m=>{$('toast').textContent=m;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2200)};
+const log=m=>{D.feed.unshift([m,"Just now"]);D.feed=D.feed.slice(0,6)};
+const today=day(0);
+function render(){
+ const open=D.deals.filter(d=>d.s!=="Won");
+ $('kOpen').textContent=fmt(open.reduce((a,d)=>a+d.v,0));
+ $('kWon').textContent=fmt(D.deals.filter(d=>d.s==="Won").reduce((a,d)=>a+d.v,0));
+ $('kDeals').textContent=open.length;
+ $('kTasks').textContent=D.tasks.filter(t=>!t.done&&t.d<=today).length;
+ $('nPipe').textContent=open.length;$('nCon').textContent=D.contacts.length;$('nTask').textContent=D.tasks.filter(t=>!t.done).length;
+ const tot=STAGES.map(s=>D.deals.filter(d=>d.s===s).reduce((a,d)=>a+d.v,0)),mx=Math.max(...tot,1);
+ $('bars').innerHTML=STAGES.map((s,i)=>`<div class="barrow"><span>${s}</span><span class="track"><i style="width:${tot[i]/mx*100}%"></i></span><span>${fmt(tot[i])}</span></div>`).join('');
+ $('feed').innerHTML=D.feed.map(f=>`<li><span>${f[0]}<small>${f[1]}</small></span></li>`).join('');
+ $('board').innerHTML=STAGES.map((s,si)=>{const ds=D.deals.filter(d=>d.s===s);return `<div class="col" data-s="${s}"><div class="colh">${s}<span>${fmt(ds.reduce((a,d)=>a+d.v,0))}</span></div>${ds.map(d=>`<div class="deal" draggable="true" data-id="${d.id}"><b>${d.co}</b><small>${d.who}</small><div class="row"><span class="amt">${fmt(d.v)}</span><span class="mv"><button data-id="${d.id}" data-m="-1" ${si===0?'disabled':''} aria-label="Move ${d.co} back">‹</button><button data-id="${d.id}" data-m="1" ${si===3?'disabled':''} aria-label="Move ${d.co} forward">›</button></span></div></div>`).join('')||'<p class="empty">No deals here.</p>'}</div>`}).join('');
+ const q=$('q').value.toLowerCase(),fs=$('fs').value;
+ const rows=D.contacts.filter(c=>(!fs||c[2]===fs)&&(c[0]+" "+c[1]).toLowerCase().includes(q));
+ $('ctable').innerHTML=rows.length?`<table><thead><tr><th>Name</th><th>Company</th><th>Status</th><th class="hidem">Email</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span></td><td class="hidem">${c[3]}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">No contacts match. Clear the search or add a lead.</p>';
+ const ts=[...D.tasks].sort((a,b)=>a.done-b.done||a.d.localeCompare(b.d));
+ $('tasks').innerHTML=ts.map(t=>{const c=t.d<today?'late':t.d===today?'today':'later',lab=t.d<today?'Overdue':t.d===today?'Today':new Date(t.d+"T12:00").toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  return `<label class="task ${t.done?'done':''}"><input type="checkbox" data-id="${t.id}" ${t.done?'checked':''}><span><b>${t.t}</b><br><small style="color:var(--muted)">${t.who}</small></span><span class="due ${t.done?'later':c}">${t.done?'Done':lab}</span></label>`}).join('');
+ save();}
+function move(id,s){const d=D.deals.find(x=>x.id==id);if(!d||d.s===s)return;d.s=s;log(`${d.co} moved to ${s}`);if(s==="Won"){toast(`${d.co} marked as won`)}render();}
+$('board').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;const d=D.deals.find(x=>x.id==b.dataset.id);move(d.id,STAGES[STAGES.indexOf(d.s)+(+b.dataset.m)])};
+$('board').ondragstart=e=>{const c=e.target.closest('.deal');if(c)e.dataTransfer.setData('text',c.dataset.id)};
+$('board').ondragover=e=>{const c=e.target.closest('.col');if(c){e.preventDefault();document.querySelectorAll('.col').forEach(x=>x.classList.toggle('over',x===c))}};
+$('board').ondragleave=e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('.col'))document.querySelectorAll('.col').forEach(x=>x.classList.remove('over'))};
+$('board').ondrop=e=>{e.preventDefault();const c=e.target.closest('.col');document.querySelectorAll('.col').forEach(x=>x.classList.remove('over'));if(c)move(e.dataTransfer.getData('text'),c.dataset.s)};
+$('tasks').onchange=e=>{const t=D.tasks.find(x=>x.id==e.target.dataset.id);t.done=e.target.checked;if(t.done){log(`Task done: ${t.t}`);toast("Task marked as done")}render()};
+$('q').oninput=render;$('fs').onchange=render;
+const titles={dash:["Dashboard","Coastline Building Supplies, sales team"],pipe:["Pipeline","Open and won deals by stage"],contacts:["Contacts","Customers, leads and past customers"],tasks:["Tasks","Follow-ups for the sales team"]};
+document.querySelector('.side').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;
+ document.querySelectorAll('.side button[data-v]').forEach(x=>x.toggleAttribute('aria-current',x===b)&&x.setAttribute('aria-current','page'));
+ document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==b.dataset.v);
+ $('title').textContent=titles[b.dataset.v][0];$('sub').textContent=titles[b.dataset.v][1];};
+$('reset').onclick=()=>{D=seed();render();toast("Demo data reset")};
+const dlg=$('dlg'),lf=$('leadForm');
+$('addBtn').onclick=()=>{lf.reset();lf.due.value=day(2);$('ferr').textContent="";dlg.showModal();lf.name.focus()};
+$('save').onclick=e=>{const n=lf.name.value.trim(),c=lf.company.value.trim(),v=+lf.value.value;
+ if(!n||!c||!(v>0)){e.preventDefault();$('ferr').textContent="Add a name, a company and a deal value above zero.";return;}
+ const id=Date.now();D.deals.push({id,co:c,who:n,v,s:"New"});D.contacts.unshift([n,c,"Lead",""]);
+ D.tasks.push({id:id+1,t:`First call with ${n}`,who:c,d:lf.due.value||day(2),done:false});log(`New lead added: ${c}`);render();toast("Lead added");};
+render();
+</script>
+</body>
+</html>

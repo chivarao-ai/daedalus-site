@@ -9,7 +9,9 @@ Static site for daedalusautomations.com, served by GitHub Pages from the `main` 
 - `css/site.css`: the styles for every page.
 - `automations/<name>/index.html`: one page per use case, in English.
 - `nl/automations/<name>/index.html`: the Dutch version of each use-case page. Each English and Dutch page links to the other with the EN/NL switch in its header.
-- `media/`: the two demo videos and their preview images.
+- `media/`: the demo videos and their preview images.
+- `examples/index.html` and `nl/voorbeelden/index.html`: the gallery of example sites, in English and Dutch.
+- `examples/<name>/index.html`: five example sites for fictional businesses (restaurant, accountants, webshop, eco-lodge, crm). Each is one self-contained file with its own styles and script, marked `noindex` so search engines skip it. The homepages link to them from the `#examples` block inside `#build`.
 
 ## Updating the site in VS Code
 
@@ -37,3 +39,9 @@ Static site for daedalusautomations.com, served by GitHub Pages from the `main` 
 ## Domain
 
 The custom domain is set in the repository's Settings > Pages. GitHub stores it in a `CNAME` file in this folder; do not delete that file.
+
+## Example sites
+
+- To change an example, edit its `examples/<name>/index.html`. The banner at the bottom-left of each one links back to the gallery.
+- To add or remove one, update the cards in `examples/index.html` and `nl/voorbeelden/index.html`, and the `#examples` list in both homepages.
+- The example businesses are fictional and their forms send nothing; keep it that way so no one mistakes them for real companies.
